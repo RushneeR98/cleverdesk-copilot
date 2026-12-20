@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All AI model calls live in `src/lib/ai.server.ts` behind `runModel`; screens call them only through the server functions in `src/lib/ai.functions.ts`. Why: one place to swap the AI service.
+- Session state (settings, activity, chat) is in-memory React context in `src/lib/session.tsx`; no persistence. Why: the app stores nothing by requirement.
